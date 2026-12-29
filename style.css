@@ -1,0 +1,96 @@
+* { box-sizing:border-box }
+body { margin:0; background:#fff9ee; color:#41291b; font:19px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.04em }
+a { color:inherit; text-decoration:none; display:inline-flex; align-items:center; min-height:44px }
+footer a:hover { text-decoration:underline; text-underline-offset:6px }
+svg { width:30px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+header,nav,.brand,h2,.button { display:flex; align-items:center }
+header,.intro,.details { width:min(86%,1100px); margin-inline:auto }
+header { justify-content:space-between; padding:16px 0 }
+nav { gap:12px; font-size:17px; font-weight:600 }
+nav a { justify-content:center; min-height:48px; padding:6px 22px; border:1px solid #a9886e; border-radius:32px; background:#f7ead7; white-space:nowrap }
+nav a:hover,nav a:focus-visible { background:#41291b; color:#fff9ee }
+.brand,h1,h2 { font-family:"KoPub Batang","AppleMyungjo",Batang,serif; font-weight:bold }
+.brand { gap:10px; font-size:27px }
+.brand svg { width:44px; stroke-width:2.7 }
+.hero { position:relative; isolation:isolate; background:#382115; color:#fffaf0 }
+.hero img,.hero:before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%; z-index:-2 }
+.hero:before { content:""; background:linear-gradient(90deg,#1d100ad6,#25160e80 36%,transparent 66%); z-index:-1 }
+.intro { padding:clamp(90px,10vw,185px) 0 }
+h1 { font-size:clamp(40px,4.3vw,64px); line-height:1.37; letter-spacing:-.06em; margin:0 0 36px }
+.button { background:#fff6e5; color:#432815; border-radius:40px; width:fit-content; min-height:64px; padding:14px 36px; gap:24px; font-weight:bold; font-size:20px; justify-content:center }
+.button:hover { background:#ffdfb6 }
+.button svg { width:21px }
+.details { display:grid; grid-template-columns:1fr 1fr; padding:60px 0 }
+#way { border-left:1px solid #dfcdb7; padding-left:min(5vw,64px) }
+#menu { grid-column:1/-1; padding-bottom:48px; margin-bottom:44px; border-bottom:1px solid #dfcdb7 }
+h2 { margin:0 0 20px; font-size:28px; gap:12px }
+h2 svg { color:#98512c }
+dl,dd,p { margin:0; line-height:2 }
+dl { display:grid; grid-template-columns:repeat(3,1fr); gap:min(2vw,28px) }
+dl div { border:1px solid #dfcdb7; border-radius:16px; overflow:hidden; text-align:center; padding-bottom:14px }
+dt { font-weight:600 }
+dt button { display:block; width:100%; padding:0; border:0; background:transparent; margin-bottom:14px; cursor:zoom-in }
+dt button:focus-visible { outline:3px solid #fff9ee; outline-offset:-5px }
+dt img { display:block; width:100%; aspect-ratio:1; object-fit:cover }
+dd { color:#89502e; font-variant-numeric:tabular-nums }
+footer { border-top:1px solid #dfcdb7; text-align:center; padding:12px; font-size:16px }
+@media(max-width:900px) {
+  #menu { padding-bottom:30px; margin:0; border:0 }
+  #way { padding-left:0; border-left:0 }
+  .details { display:block; padding:8px 0 }
+  .details section,.details section+section { padding:30px 0; border-left:0 }
+  .details section+section { border-top:1px solid #dfcdb7 }
+  h2 { margin-bottom:12px; font-size:25px }
+}
+@media(max-width:768px), (max-width:960px) and (pointer:coarse) and (orientation:landscape) {
+  html { --bottom-space:calc(100px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom:var(--bottom-space) }
+  body { font-size:22px; padding-bottom:var(--bottom-space) }
+  header { flex-direction:column; gap:12px; width:94% }
+  header { padding:12px 0 }
+  nav { width:min(100%,480px); gap:6px; font-size:clamp(16px,4.9vw,20px) }
+  nav a { flex:1 1 0; padding:6px 0; min-height:50px }
+  .brand { font-size:30px }
+  .hero { z-index:1 }
+  .hero img { position:static; display:block; height:clamp(240px,75vw,450px); object-position:77% center }
+  .hero:before { display:none }
+  .intro { width:96%; padding:24px 0 36px; text-align:center }
+  h1 { font-size:clamp(30px,9.3vw,46px); margin:0; word-break:keep-all }
+  .button {
+    position:fixed; inset:auto 0 calc(14px + env(safe-area-inset-bottom, 0px)); margin:auto;
+    width:min(90%,480px); min-height:68px; font-size:22px;
+    border:2px solid #432815; box-shadow:0 4px 18px #27150540;
+  }
+  .details { max-width:480px; display:block }
+  dl { grid-template-columns:1fr; gap:24px }
+  h2 { font-size:30px }
+  footer { font-size:20px }
+}
+html:has(#preview[open]) { overflow:hidden }
+#preview { padding:0; border:0; border-radius:16px; background:#fff9ee; color:inherit; width:min(92vw,760px); max-width:92vw; max-height:96dvh }
+#preview::backdrop { background:rgb(24 13 6 / 80%) }
+#preview img { display:block; margin:auto; width:min(100%, 96vh - 88px); width:min(100%, 96dvh - 88px); height:auto }
+#preview div { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 4% }
+#caption { word-break:keep-all; white-space:pre-wrap }
+#preview button { font:inherit; color:#fff9ee; background:#41291b; padding:6px 16px; border:0; border-radius:24px; cursor:pointer; flex:none; min-height:44px }
+
+#reservation { width:min(86%,1100px); margin:auto; border-top:1px solid #dfcdb7; padding:40px 0; word-break:keep-all }
+#reservation p { font-size:.92em; line-height:1.6; color:#754629 }
+#memo-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 28px; margin:24px 0 16px }
+#memo-form input,#memo-form select,#memo-form button { font:inherit; color:inherit; border:1px solid #a9886e; border-radius:12px; padding:10px 14px; min-height:56px; width:100%; min-width:0; background:#fffcf6; margin-top:6px }
+#memo-form button { grid-column:1/-1; background:#41291b; color:#fff9ee; border-radius:40px; cursor:pointer; min-height:60px }
+#memo-form button:hover { background:#653f27 }
+#memo-form small { display:block; color:#a02c19 }
+#memo-form [aria-invalid=true] { border-color:#a02c19 }
+#memos { list-style:none; margin:0; padding:0 }
+#memos li { display:flex; flex-wrap:wrap; gap:6px 24px; padding:18px 0; border-bottom:1px solid #dfcdb7; overflow-wrap:anywhere }
+#memos strong { flex:1 1 10em }
+#memos li { align-items:center }
+.memo-actions { display:flex; gap:12px; padding:6px 0 }
+.memo-actions button { flex:1; min-width:100px; min-height:60px; font:inherit; border:1px solid #41291b; border-radius:32px; cursor:pointer; color:#fff9ee; background:#41291b }
+.memo-actions button:last-child,#memo-form #cancel-edit { color:#873c27; background:transparent; border-color:#994830 }
+.memo-actions button:hover { box-shadow:0 0 0 3px #dfcdb7 }
+@media(max-width:768px), (max-width:960px) and (pointer:coarse) and (orientation:landscape) {
+  #reservation { max-width:480px; padding:30px 0 }
+  #memo-form { grid-template-columns:minmax(0,1fr) }
+  #memos li { display:grid; grid-template-columns:minmax(0,1fr) }
+}

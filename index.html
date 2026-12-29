@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로스터리강릉 | 바닷가 작은 카페</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#cd7544" stroke="none" d="M10 21a14 14 0 0 1 28 0Z"/><path d="M3 26q5-4 11 0t11 0 11 0 9 0M8 33q5-4 11 0t11 0 10 0"/></svg>
+    로스터리강릉
+  </a>
+  <nav><a href="#menu">메뉴</a><a href="#hours">영업시간</a><a href="#way">오시는 길</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <img src="images/cafe.jpg" alt="파도가 밀려오는 바다가 보이는 카페 창가의 커피잔과 들꽃">
+    <div class="intro">
+      <h1>바다 산책길에 들러<br>쉬어 가는 작은 카페</h1>
+      <a class="button" href="#reservation">예약 남기기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </section>
+  <div class="details">
+    <section id="menu">
+      <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h19v5q0 9-9 9h-1q-9 0-9-9zM23 12h2a4 4 0 0 1 0 8h-3M3 28h24M10 7q-2-2 0-5M16 7q-2-2 0-5"/></svg>커피 메뉴</h2>
+      <dl>
+        <div><dt><img src="images/menu1.jpg" alt="">아메리카노</dt><dd>3,900원</dd></div>
+        <div><dt><img src="images/menu2.jpg" alt="">콜드브루</dt><dd>5,400원</dd></div>
+        <div><dt><img src="images/menu3.jpg" alt="">핸드드립</dt><dd>8,500원</dd></div>
+      </dl>
+    </section>
+    <section id="hours">
+      <h2><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 8v9l6 3"/></svg>영업시간</h2>
+      <p>평일 08:00~16:00<br>토·일·공휴일은 쉼</p>
+    </section>
+    <section id="way">
+      <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30S5 20 5 13a11 11 0 1 1 22 0c0 7-11 17-11 17Z"/><circle cx="16" cy="13" r="4"/></svg>오시는 길</h2>
+      <p>바닷가 산책로 근처</p>
+    </section>
+  </div>
+  <section id="reservation" tabindex="-1">
+    <h2><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="24" rx="3"/><path d="M11 2v6m10-6v6M10 15h12m-12 6h8"/></svg>메뉴 예약 메모</h2>
+    <p>메모는 이 브라우저에만 저장돼요. 카페로 전송되지 않아요.</p>
+    <form id="memo-form" novalidate>
+      <div>
+        <label for="nickname">별명 (필수)</label>
+        <input id="nickname" required maxlength="20" placeholder="20자까지" aria-describedby="nickname-error">
+        <small id="nickname-error"></small>
+      </div>
+      <div>
+        <label for="drink">메뉴 (필수)</label>
+        <select id="drink" required aria-describedby="drink-error"><option value="">메뉴 선택</option></select>
+        <small id="drink-error"></small>
+      </div>
+      <div>
+        <label for="quantity">개수 (필수)</label>
+        <input id="quantity" type="number" inputmode="numeric" required min="1" max="10" step="1" placeholder="1~10잔" aria-describedby="quantity-error">
+        <small id="quantity-error"></small>
+      </div>
+      <div>
+        <label for="pickup">찾을 시간 (선택)</label>
+        <input id="pickup" type="time" aria-describedby="pickup-error">
+        <small id="pickup-error"></small>
+      </div>
+      <button type="submit">저장</button>
+      <button type="button" id="cancel-edit" hidden>고치기 취소</button>
+    </form>
+    <p id="memo-status" role="status"></p>
+    <ul id="memos" aria-label="저장한 예약 메모"></ul>
+  </section>
+</main>
+<footer><a href="#top">맨 위로 ↑</a></footer>
+<dialog id="preview" aria-labelledby="caption">
+  <img alt="">
+  <div>
+    <span id="caption"></span>
+    <button type="button" autofocus>닫기</button>
+  </div>
+</dialog>
+</body>
+</html>
